@@ -1,0 +1,70 @@
+
+-- nested quarie
+SELECT employee.first_name,
+(select works_with.emp_id FROM works_with
+WHERE works_with.total_sales >30000);
+
+
+
+
+SELECT *
+FROM CLIENT WHERE client_name LIKE 'ahmed'
+
+SELECT *
+FROM CLIENT WHERE client_name LIKE 'Mona'
+
+ SELECT employee.emp_id,employee.first_name,branch.branch_name
+FROM employee
+LEFT JOIN branch
+ON employee.emp_id = branch.mgr_id
+
+SELECT salary FROM employee
+UNION
+SELECT total_sales FROM works_with ;
+
+
+
+
+
+
+SELECT first_name AS companyname -- as to rename COLUMN
+ FROM employee
+UNION
+SELECT branch_name FROM branch
+UNION 
+SELECT client_name FROM client ;
+
+
+
+
+
+
+
+DROP TABLE IF EXISTS branch_supplier;
+DROP TABLE IF EXISTS works_with;
+DROP TABLE IF EXISTS client;
+DROP TABLE IF EXISTS employee;
+DROP TABLE IF EXISTS branch;
+
+
+
+SELECT first_name ,last_name FROM employee
+WHERE sex = 'M' and salary > 5000 ORDER BY salary DESC;
+ SELECT AVG(salary)FROM employee -- avrege function
+ WHERE sex = 'M'
+
+-- avg(salary) = avarge of salary
+
+
+
+ SELECT * FRoM employee ;
+ SELECT * FROM branch ;
+ SELECT * FROM  works_with ;
+ SELECT * FROM  client ;
+
+
+
+
+
+
+
